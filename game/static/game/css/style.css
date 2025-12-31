@@ -1,0 +1,75 @@
+/* game/static/game/css/style.css */
+
+/* 1. 全体のテーマ（ダークモード） */
+body {
+    background-color: #0f172a; /* 深い紺色 */
+    color: #e2e8f0;            /* 薄いグレー（文字色） */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 50px;
+    min-height: 100vh;
+}
+
+/* 2. カード（お題表示エリア）のデザイン */
+.card {
+    background-color: #1e293b; /* 背景より少し明るい紺色 */
+    border: 1px solid #334155; /* 枠線 */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* 影 */
+    color: #fff;
+}
+
+/* 3. タイピングエリアの装飾 */
+.game-area {
+    font-family: 'Courier New', Courier, monospace; /* プログラミングっぽい等幅フォント */
+    font-size: 2.8rem;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    line-height: 1.5;
+    text-shadow: 2px 2px 0px #000; /* 文字に影をつけて読みやすく */
+}
+
+/* 4. 文字の状態ごとの色 */
+
+/* まだ打っていない文字 */
+.untouched {
+    color: #64748b; /* 暗いグレー */
+    opacity: 0.6;
+}
+
+/* 正解した文字（ネオンの光彩） */
+.correct {
+    color: #4ade80; /* ネオングリーン */
+    text-shadow: 0 0 10px #4ade80, 0 0 20px #4ade80; /* 発光エフェクト！ */
+    transition: all 0.1s ease;
+}
+
+/* カーソル（現在位置） */
+.cursor {
+    border-bottom: 4px solid #f43f5e; /* ネオンピンクの下線 */
+    animation: blink 1s infinite;      /* 点滅アニメーション */
+}
+
+/* 5. プログレスバーのカスタマイズ */
+.progress {
+    background-color: #334155; /* バーの背景 */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    font-weight: bold;
+    line-height: 30px;
+    transition: width 0.3s ease; /* 伸びる動きを滑らかに */
+}
+
+/* 6. 点滅アニメーションの定義 */
+@keyframes blink {
+    0% { border-color: #f43f5e; }
+    50% { border-color: transparent; }
+    100% { border-color: #f43f5e; }
+}
+
+/* 7. オーバーレイ（結果画面） */
+#result-overlay {
+    background: rgba(15, 23, 42, 0.95) !important; /* 背景を少し透けさせる */
+    backdrop-filter: blur(5px); /* すりガラス効果 */
+}

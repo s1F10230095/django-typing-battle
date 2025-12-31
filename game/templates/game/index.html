@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Typing Battle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'game/css/style.css' %}">
+</head>
+
+<body class="text-center" style="padding-top: 50px; background-color: #0f172a; color: white;">
+    
+    <div class="container">
+        <h1 class="mb-4" style="text-shadow: 0 0 10px #4ade80;">Typing Battle (Race to 10)</h1>
+        
+        <h4 id="question-counter" class="mb-4" style="color: #cbd5e1;">第 1 / 10 問</h4>
+        
+        <hr style="border-color: #475569;">
+
+        <div class="card p-5 mt-5 shadow-lg" style="background-color: #1e293b; border: 1px solid #334155; color: white;">
+            <div id="display-area" class="game-area">
+                読み込み中...
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-6">
+                <h3 class="mb-3" style="text-shadow: 0 0 10px #0dcaf0;">{{ player_name }}</h3>
+                
+                <div class="progress" style="height: 30px; background-color: #334155;">
+                    <div id="my-bar" class="progress-bar progress-bar-striped progress-bar-animated bg-info" role="progressbar" style="width: 0%;">0%</div>
+                </div>
+            </div>
+            
+            <div class="col-6">
+                <h3 class="mb-3" style="text-shadow: 0 0 10px #dc3545;">対戦相手</h3>
+                
+                <div class="progress" style="height: 30px; background-color: #334155;">
+                    <div id="opponent-bar" class="progress-bar progress-bar-striped progress-bar-animated bg-danger" role="progressbar" style="width: 0%;">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-overlay" class="text-center" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background: rgba(15, 23, 42, 0.95); padding-top: 20%;">
+            <h1 id="result-message" style="font-size: 5rem; font-weight: bold; text-shadow: 0 0 20px currentColor;"></h1>
+            <button onclick="location.reload()" class="btn btn-light btn-lg mt-5 px-5 fw-bold">もう一度遊ぶ</button>
+        </div>
+
+        <p class="mt-5 small" style="color: #64748b;">キーボードを叩いてスタート！</p>
+    </div>
+
+    <script>
+        const problemList = {{ problems_json|safe }};
+        const roomNameFromDjango = "{{ room_name }}";
+        const playerNameFromDjango = "{{ player_name }}";
+    </script>
+
+    <script src="{% static 'game/js/script.js' %}"></script>
+</body>
+</html>
